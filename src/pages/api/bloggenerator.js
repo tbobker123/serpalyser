@@ -32,7 +32,7 @@ const getOpenAi = async (prompt) => {
 
     try {
       const completion = await openai.createChatCompletion({
-        model: "gpt-3.5-turbo",
+        model: "gpt-4",
         messages: [{ role: "user", content: prompt }],
       });
       //console.log(completion.data.choices);
@@ -49,7 +49,7 @@ function generateBlogPost(keyword){
   return new Promise( async (resolve, reject) => {
 
     await getOpenAi(`
-      Create a blog post outline about "${keyword}". After each heading, add a short paragraph explaining what information the section should contain. Include a single heading for the section. For example:
+      Create a blog post outline about "${keyword}". After each heading, add a short paragraph explaining what information the section should contain to be informative and accurate and interesting. Include a single heading for the section. For example:
 
       1. This is the heading
       This is a description of the section
@@ -89,8 +89,9 @@ function generateBlogPost(keyword){
 
         try {
           let sec = await getOpenAi(`
-                You are a blogger and are currently writing a blog post about "${keyword}" and need to write a blog post section with the title "${title}". Use the following points to help write the content of the section: ${description}. The tone should be appropriate for a blog post, but it must be in a natural way. If in doubt, use a more conversational tone in a casual way to make it easier to read.  
-      It should be an engaging and interesting blog post section, try to include as much detail as possible and imagine the reader doesn't know anything about the topic. Where appropriate, Use headings, sub headings and lists. Make sure to put very important information in bold. The section should'nt be too long, keep it short and to the point but at the same time, make sure to include all the necessary information. Keep it engaging and interesting and make sure the reader is getting a lot of value and learning. Respond in Markdown format and so use the necessary headings and sub headings in markdown e.g. ## heading 2, ### heading 3 and #### heading 4, as well as lists and number lists in markdown format. Do not use H1 headings. Do not add part of this section thats a conclusion. 
+                You are a blogger and are currently writing a blog post about "${keyword}" and need to write a blog post section that is titled "${title}". Use the following points to help write the content of the section: ${description}. The tone should be appropriate for a blog post, but it must be in a natural way. If in doubt, use a more conversational tone in a casual way to make it easier to read.  
+      It should be an engaging and interesting blog post section, try to include as much detail as possible and imagine the reader doesn't know anything about the topic. Where appropriate, Use headings, sub headings and lists. Make sure to put very important information in bold. The section should'nt be too long, keep it short and to the point but at the same time, make sure to include all the necessary information. Keep it engaging and interesting and make sure the reader is getting a lot of value and learning. Do not use long words, keep them to normal language and easy for anyone to read and understand. 
+      Respond in Markdown format and so use the necessary headings and sub headings in markdown e.g. ## heading 2, ### heading 3 and #### heading 4, as well as lists and number lists in markdown format. Do not use H1 headings. Do not add part of this section thats a conclusion. 
           `);
           contentArray[index] = sec;
         } catch (error) {
