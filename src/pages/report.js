@@ -12,13 +12,12 @@ export default function Report(obj){
     <>
     <main className="container-fluid justify-content-center p-0 m-0">
       <Navigation />
-      <div className="container-fluid mt-4 p-3">
+      <div className="container mt-4 p-3">
         {obj.error ? (
           <><h2 className="text-center">Report not found</h2></>
         ) : (
           <Data apiResponse={obj.apiResponse} />
         )}
-        
       </div>
     </main>
     <footer className="mt-4 text-center p-5">

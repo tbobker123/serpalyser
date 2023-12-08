@@ -21,10 +21,10 @@ const Sidebar = ({apiResponse }) => {
   };
 
   return (
-    <Container fluid>
+    <Container>
       <Row>
-        <Col sm={2}>
-          <Nav variant="pills" className="flex-column">
+        <Col sm={12}>
+          <Nav variant="pills">
             <Nav.Item>
               <Nav.Link
                 eventKey="tab3"
@@ -63,7 +63,7 @@ const Sidebar = ({apiResponse }) => {
             </Nav.Item>
           </Nav>
         </Col>
-        <Col sm={10}>
+        <Col sm={12}>
           <Tab.Content>
             <Tab.Pane eventKey="tab1" className={activeTab === 'tab1' ? 'show active' : ''}>
               <div style={{margin: '20px'}}></div>
@@ -96,7 +96,7 @@ const App = ({apiResponse }) => {
     <div className="App">
 
         <div className="h1 display-1 fw-bold text-center">{apiResponse.search_parameters.q}</div>
-        <div className="table-responsive m-auto">
+        <div className="table-responsive m-auto mb-5">
         <table className="sm:container m-auto text-center">
           <thead>
             <tr>

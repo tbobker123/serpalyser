@@ -11,7 +11,7 @@ const hero = (props) => (
     </div>
   </div>
   <div className="row justify-content-center text-center mt-3">
-    <div className="col-6 p-3 bg-light">
+    <div className="col col-md-6 p-3 bg-light">
       <GenerateReport />
       <div className="text-center">
         <p className="h5">Find <strong>long tail keywords</strong> using SE Ranking,the <strong>best SEO keyword research tool</strong>!</p> 

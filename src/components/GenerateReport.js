@@ -124,7 +124,7 @@ const GenerateReport = () => {
             ) : (
               !throttle ? (
               <form onSubmit={handleSubmit} className="form-inline m-auto p-2">
-              <div className="form-group d-inline-block m-1" style={{"width": "38%"}}>
+              <div className="form-group d-md-inline-block m-1">
                 <input
                   type="text"
                   id="keywordInput"
@@ -133,7 +133,7 @@ const GenerateReport = () => {
                   className="form-control"
                 />
               </div>
-              <div className="form-group d-inline-block m-1" style={{"width": "38%"}}>
+              <div className="form-group d-md-inline-block m-1">
                 <select
                   id="locationInput"
                   value={location}
@@ -176,7 +176,7 @@ const GenerateReport = () => {
                 </select>
               </div>
           
-              <div className="form-group d-inline-block" style={{ width: "20%" }}>
+              <div className="form-group d-md-inline-block">
                 <button
                   type="submit"
                   disabled={loading}
