@@ -20,7 +20,7 @@ jobs:
         key: ${{ secrets.SSH_PRIVATE_KEY }}
         script: |
           cd /home/sshuser/serpalyser/serpalysernextjs
-          git pull origin main
+          git pull
           npm install
           npn run build
           pm2 reload all
