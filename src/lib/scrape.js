@@ -246,23 +246,25 @@ async function domainAuthority(url){
   return new Promise( async ( resolve, reject) => {
     try {
 
+      /*
       const browser = await puppeteer.launch({ headless: "new" });
       const page = await browser.newPage();
   
       await page.goto('https://tools.flipsnap.net/tools/domain-authority');
   
-      // Fill out the form
+      
       await page.type('input[name="site"]', url);
       await Promise.all([
         page.click('button[type="submit"]'),
         page.waitForNavigation()
       ]);
   
-      // Extract the results
+      
       const h3Content = await page.$eval('.statistic h3', element => element.textContent.trim());
       await browser.close();
       console.log(h3Content);
-      resolve(h3Content);
+    */
+      resolve(0);
   
     } catch (error) {
       reject(error);
