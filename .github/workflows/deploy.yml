@@ -16,6 +16,6 @@ jobs:
         echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
         ssh-keyscan -H ${{ secrets.SERVER_HOST }} > ~/.ssh/known_hosts
     - name: connect and pull
-      run: ssh ${{ secrets.SERVER_USER }}@${{ secrets.SSH_HOST }} "cd /home/sshuser/serpalyser/serpalysernextjs git pull npm install npn run build pm2 reload all"
+      run: ssh ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }} "cd /home/sshuser/serpalyser/serpalysernextjs git pull npm install npn run build pm2 reload all"
     - name: cleanup
       run: rm -rf ~/.ssh
