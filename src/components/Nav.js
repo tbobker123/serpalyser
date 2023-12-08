@@ -11,7 +11,6 @@ const Navigation = (props) => (
       <Nav className="ms-auto">
         <Nav.Link href="https://www.cloudways.com/en/?id=609069" className="fw-bold">Cloud Hosting</Nav.Link>
         <Nav.Link href="https://seranking.com/keyword-suggestion-tool.html?ga=1729244&source=link" className="fw-bold">Keyword Research</Nav.Link>
-        <Nav.Link href="https://flipsnap.net/domain-name-generator/" className="fw-bold">Domain Names</Nav.Link>
         <Nav.Link href="https://flipsnap.net" className="fw-bold">Tech Blog</Nav.Link>
       </Nav>
     </Navbar.Collapse>
