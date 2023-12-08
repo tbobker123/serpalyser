@@ -2,9 +2,11 @@ import { React, useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/router';
 //import AiBlogPost from '@/components/AiBlogPost';
 import { Container, Row, Col, Nav, Tab } from 'react-bootstrap';
+import Hero from '@/components/Hero';
+import Navigation from '@/components/Nav';
 
 
-function MyPage() {
+function AiContent() {
   const router = useRouter();
   const [keyword, setKeyword] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -15,7 +17,12 @@ function MyPage() {
   };
 
   return (
-    <div>
+    <>
+    <main className="container-fluid justify-content-center p-0 m-0 h-100">
+
+    <Navigation />
+
+    <div className="container mt-4 p-3 h-100">
       <form onSubmit={handleSubmit}>
         <label>
           Keyword:
@@ -37,9 +44,19 @@ function MyPage() {
         </Container>
 
       ) : (
-        <p>Enter a keyword and click Submit to generate an image.</p>
+        <p>Enter a keyword and click Submit to generate blog post.</p>
       )}
     </div>
+    </main>
+    <footer className="py-5 bg-dark pt-3 pb-3 mt-5">
+    <div className="container px-4">
+      <p className="m-0 text-center text-white">
+        Serpalyser © 2023 a &nbsp;
+        <a href="https://flipsnap.net" title="Digital Marketing Blog">Flipsnap</a> Tool
+      </p>
+    </div>
+  </footer>
+  </>
   );
 }
 
@@ -124,4 +141,4 @@ const AiBlogPost = ({keyword}) => {
   );
 }
 
-export default MyPage;
+export default AiContent;
