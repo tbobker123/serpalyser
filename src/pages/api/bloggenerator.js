@@ -32,7 +32,7 @@ const getOpenAi = async (prompt) => {
 
     try {
       const completion = await openai.createChatCompletion({
-        model: "gpt-4",
+        model: "gpt-3.5-turbo-1106",
         messages: [{ role: "user", content: prompt }],
       });
       //console.log(completion.data.choices);
