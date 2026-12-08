@@ -1,5 +1,5 @@
 const SerpApi = require('google-search-results-nodejs');
-const search = new SerpApi.GoogleSearch("REMOVED");
+const search = new SerpApi.GoogleSearch("insert token");
 const fs = require('fs');
 const scrape = require('../../lib/scrape');
 
