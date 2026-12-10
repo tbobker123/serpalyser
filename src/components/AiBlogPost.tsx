@@ -1,13 +1,9 @@
-import { React, useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { Container, Row, Col, Table } from 'react-bootstrap';
-import dynamic from 'next/dynamic'
-import { useQuill } from 'react-quilljs';
-import 'quill/dist/quill.snow.css'; 
-import { LocaleRouteNormalizer } from 'next/dist/server/future/normalizers/locale-route-normalizer';
 
 
-function AiBlogPost({keyword}){
+function AiBlogPost({ keyword }: { keyword?: string }){
 
   const [blogPostTitle, setBlogPostTitle] = useState('');
   const [blogPost, setBlogPost] = useState('');
@@ -107,12 +103,12 @@ function AiBlogPost({keyword}){
   return (
     <>
       
-      <div class="container-fluid mt-5">
+      <div className="container-fluid mt-5">
 
       {message && (
         <div className="row justify-content-center">
           <div className="col-6">
-            <div class="alert alert-danger" role="alert">{message}</div>
+            <div className="alert alert-danger" role="alert">{message}</div>
           </div>
         </div>
       )}

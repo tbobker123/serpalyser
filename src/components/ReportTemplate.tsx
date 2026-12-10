@@ -37,7 +37,7 @@ const ReportTemplate = ( {apiResponse }) => (
             <Image 
             src="https://promo.seranking.com/promo-banners/ed83fe635778d7fea0eb82b0ed3630cf.jpg" 
             width={1075} 
-            height={349} />
+            height={349} alt="SE Ranking" />
           </a>
           </div>  
           <OrganicResults organicResults={apiResponse.organic_results} />

@@ -9,12 +9,12 @@ Enter a keyword and Serpalyser looks at the top 20 Google results for it, then b
 - Average and median word count of the pages that rank
 - The headings each page uses
 - Related questions and searches from Google
-- Keyword ideas from OpenAI
+- Keyword ideas from AI
 - A button to generate a blog post for the keyword
 
 ## Running it
 
-You need Node 18 or above and an API key from [SerpApi](https://serpapi.com) and [OpenAI](https://platform.openai.com).
+You need Node 18 or above and an API key from [SerpApi](https://serpapi.com). The AI features use [Cloudflare Workers AI](https://dash.cloudflare.com/?to=/:account/ai/workers-ai), which has a free daily allowance. Choose "Use REST API" on that page to get an account ID and API token.
 
 ```bash
 npm install

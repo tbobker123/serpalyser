@@ -24,7 +24,7 @@ const GenerateReport = () => {
 
   useEffect(() => {
       // Alternative using localStorage:
-      let reportCount = localStorage.getItem('reportCount');
+      let reportCount: any = localStorage.getItem('reportCount');
       let lastReportDate = localStorage.getItem('lastReportDate');
 
       // Get the current date

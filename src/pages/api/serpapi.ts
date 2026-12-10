@@ -1,8 +1,9 @@
+import { suggestKeywords } from '../../lib/ai';
 const axios = require('axios');
 const fs = require('fs');
 const scrape = require('../../lib/scrape');
 
-let report = {};
+let report: any = {};
 report.results;
 report.recommended = 0;
 report.keywords = [];
@@ -81,14 +82,18 @@ export default async function handler(req, res) {
         if(scrape.keywords.length > 1){
           const flattenedArray = scrape.keywords.flat();
           // Create a set of unique keywords
-          const uniqueKeywordsSet = new Set(flattenedArray.map(obj => obj.keyword));
+          const uniqueKeywordsSet = new Set<string>(flattenedArray.map(obj => obj.keyword));
           // Convert the set back to an array
           const filteredKeywordsArray = Array.from(uniqueKeywordsSet).filter(keyword => keyword.split(' ').length > 1);
 
           data.keywords = filteredKeywordsArray;
         }
 
-        data.aikeywords = await scrape.openAIsuggestions(keyword).catch(() => []);
+        // the report is still useful without these, so carry on if they fail
+        data.aikeywords = await suggestKeywords(keyword).catch(error => {
+          log("No AI keywords: " + error.message);
+          return [];
+        });
 
         log("Save file to disc");
 

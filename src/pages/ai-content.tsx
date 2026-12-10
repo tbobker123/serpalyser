@@ -1,8 +1,9 @@
-import { React, useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useRouter } from 'next/router';
 import AiBlogPost from '@/components/AiBlogPost';
 import { Container, Row, Col, Nav, Tab } from 'react-bootstrap';
 import Hero from '@/components/Hero';
+import 'bootstrap/dist/css/bootstrap.css';
 import Navigation from '@/components/Nav';
 
 

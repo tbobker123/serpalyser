@@ -125,7 +125,7 @@ function HomeSection ({ recent }){
                         <h2 className="fw-bold">Create Content</h2>
                         <h4>Automate with AI</h4>
                         <p>
-                        Utilising OpenAI, quickly create blog post outlines and content.
+                        Utilising AI, quickly create blog post outlines and content.
                         </p>
                     </div>
                 </div>

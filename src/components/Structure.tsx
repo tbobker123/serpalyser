@@ -21,7 +21,7 @@ const removeHTMLandCSS = (str) => {
   return withoutCSS;
 };
 
-const ProcessHeading = ({ item, unique }) => {
+const ProcessHeading = ({ item, unique }: any) => {
   let padding = "ms-" + item[1] + " p-2 border bg-light mb-1 fw-bold";
   let classes;
 

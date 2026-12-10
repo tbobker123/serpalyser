@@ -40,7 +40,7 @@ function formatTimestamp(timestamp){
   const date = new Date(timestamp);
 
   // Define the desired format options
-  const options = {
+  const options: Intl.DateTimeFormatOptions = {
     year: 'numeric',
     month: '2-digit',
     day: '2-digit'

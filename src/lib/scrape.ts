@@ -69,7 +69,7 @@ function scrapePage(organic_results)
             const resp = response.data;
 
             try{
-              const html = await getWordCountAndHeading(resp);
+              const html: any = await getWordCountAndHeading(resp);
 
               itemCopy.structure = html.structure;
               itemCopy.wordcount = html.wordcount;
@@ -252,65 +252,10 @@ async function domainAuthority(url){
 
   return new Promise( async ( resolve, reject) => {
     try {
-
-      /*
-      const browser = await puppeteer.launch({ headless: "new" });
-      const page = await browser.newPage();
-  
-      await page.goto('https://tools.flipsnap.net/tools/domain-authority');
-  
-      
-      await page.type('input[name="site"]', url);
-      await Promise.all([
-        page.click('button[type="submit"]'),
-        page.waitForNavigation()
-      ]);
-  
-      
-      const h3Content = await page.$eval('.statistic h3', element => element.textContent.trim());
-      await browser.close();
-      console.log(h3Content);
-    */
       resolve(0);
   
     } catch (error) {
       reject(error);
-    }
-  })
-}
-
-async function openAIsuggestions(keyword){
-
-  const apiKey = process.env.OPENAI_API_KEY;
-  const apiUrl = 'https://api.openai.com/v1/chat/completions';
-  
-  const prompt = `Suggest 40 keyword phrases that are related to "${keyword}". The phrases should be between 2 and 4 words long and be related to the topic and loosely related to the topic as long as it's in the correct context and meaning. No duplication should appear, and be sure to suggest keyword phrases that are likely to be long-tail keywords that can be used in SEO.
-
-                  JSON.stringify([
-                    ${Array.from({ length: 20 }, (_, i) => `"keyword${i + 1}"`).join(', ')}
-                  ])
-                  `;
-
-  return new Promise ( async (resolve, reject) => {
-
-    try {
-      const response = await axios.post(apiUrl, {
-        model: 'gpt-6-luna',
-        messages: [
-          { role: 'system', content: 'You are a helpful assistant.' },
-          { role: 'user', content: prompt },
-        ],
-      }, {
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`,
-        },
-      });
-  
-      // Process the response
-      resolve(JSON.parse(response.data.choices[0].message.content));
-    } catch (error) {
-      reject('Error:');
     }
   })
 }
@@ -439,7 +384,6 @@ module.exports = {
   calculateMedianWithPercentage,
   all_text,
   keywords,
-  openAIsuggestions,
   findMedian,
   findLowestNumber
 }

@@ -1,4 +1,4 @@
-import { React } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { Container, Row, Col, Table } from 'react-bootstrap';
 
