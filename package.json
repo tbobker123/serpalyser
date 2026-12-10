@@ -14,7 +14,6 @@
     "bootstrap-icons": "^1.10.5",
     "cheerio": "^1.0.0-rc.12",
     "fs": "^0.0.1-security",
-    "google-search-results-nodejs": "^2.1.0",
     "html-to-text": "^9.0.5",
     "js-cookie": "^3.0.5",
     "next": "13.4.5",

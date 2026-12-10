@@ -1,5 +1,4 @@
-const SerpApi = require('google-search-results-nodejs');
-const search = new SerpApi.GoogleSearch("insert token");
+const axios = require('axios');
 const fs = require('fs');
 const scrape = require('../../lib/scrape');
 
@@ -24,13 +23,19 @@ export default async function handler(req, res) {
       engine: "google",
       q: keyword,
       gl: location,
-      num: results
+      num: results,
+      api_key: process.env.SERPAPI_KEY
     };
 
 
-     search.json(params, async function(data)
+     // validateStatus null so a bad key or used up quota doesn't crash the server
+     await axios.get("https://serpapi.com/search.json", { params, validateStatus: null }).then(async ({ data }) =>
      {
         log("starting report");
+
+        if (!data.organic_results) {
+          return res.status(500).json({ error: data.error || "No search results" });
+        }
 
         
         const scraped = await scrape.scrapePage(data.organic_results);
@@ -71,6 +76,7 @@ export default async function handler(req, res) {
         /**
          * flatten keywords
          */
+        data.keywords = [];
 
         if(scrape.keywords.length > 1){
           const flattenedArray = scrape.keywords.flat();
@@ -82,7 +88,7 @@ export default async function handler(req, res) {
           data.keywords = filteredKeywordsArray;
         }
 
-        data.aikeywords = await scrape.openAIsuggestions(keyword);
+        data.aikeywords = await scrape.openAIsuggestions(keyword).catch(() => []);
 
         log("Save file to disc");
 
@@ -95,8 +101,11 @@ export default async function handler(req, res) {
         }).catch( error => {
           const endTime = Date.now(); // Record end time
           data.processingTime = (endTime - startTime) / 1000; 
-          res.status(200).json(error);
+          res.status(500).json({ error: "Could not save report" });
         })
+    }).catch(error => {
+      log(error);
+      res.status(500).json({ error: "Something went wrong generating the report" });
     });
   }
 }

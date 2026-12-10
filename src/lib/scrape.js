@@ -18,10 +18,13 @@ let keywords = [];
 let authority = [];
 
 function appendText(text) {
+  // keyword extraction is optional
+  if (!process.env.KEYWORDS_API_URL) return Promise.resolve();
+
   return new Promise((resolve, reject) => {
     try {
       axios
-        .post('http://194.163.146.30:5000', {
+        .post(process.env.KEYWORDS_API_URL, {
           "language": "en",
           "max_ngram_size": 4,
           "deduplication_threshold": 0.3,
@@ -46,6 +49,10 @@ function appendText(text) {
 
 function scrapePage(organic_results)
 {
+  // clear out the last report, otherwise its numbers get mixed into this one
+  page_wordcount = [];
+  keywords.length = 0;
+  authority = [];
 
   return new Promise((resolve, reject) => {
 
@@ -55,7 +62,7 @@ function scrapePage(organic_results)
       
       const promises = report.map((itemCopy) => {
 
-        return axios.get(itemCopy.link, { validateStatus: null })
+        return axios.get(itemCopy.link, { validateStatus: null, timeout: 15000 })
           
           .then(async response => {
 
@@ -226,7 +233,7 @@ function keywordExtraction(text)
         "Content-Type": "application/json"
       };
   
-      const response = await axios.post("http://194.163.146.30:5000", payload, {
+      const response = await axios.post(process.env.KEYWORDS_API_URL, payload, {
         headers,
         timeout: 60000
       });
@@ -274,7 +281,7 @@ async function domainAuthority(url){
 
 async function openAIsuggestions(keyword){
 
-  const apiKey = "REMOVED";
+  const apiKey = process.env.OPENAI_API_KEY;
   const apiUrl = 'https://api.openai.com/v1/chat/completions';
   
   const prompt = `Suggest 40 keyword phrases that are related to "${keyword}". The phrases should be between 2 and 4 words long and be related to the topic and loosely related to the topic as long as it's in the correct context and meaning. No duplication should appear, and be sure to suggest keyword phrases that are likely to be long-tail keywords that can be used in SEO.
@@ -288,7 +295,7 @@ async function openAIsuggestions(keyword){
 
     try {
       const response = await axios.post(apiUrl, {
-        model: 'gpt-3.5-turbo',
+        model: 'gpt-6-luna',
         messages: [
           { role: 'system', content: 'You are a helpful assistant.' },
           { role: 'user', content: prompt },
@@ -311,7 +318,7 @@ async function openAIsuggestions(keyword){
 function saveToFile(data, keyword, location, wordcount, ext) 
 {
 
-  return new Promise( (reject, resolve) => {
+  return new Promise( (resolve, reject) => {
 
     const filename = keyword.toString().replaceAll(" ", "-") + "_" + location + "_" + wordcount.average + "_" +  wordcount.median + "_" + Date.now().toString();
     const report_json = JSON.stringify(data);

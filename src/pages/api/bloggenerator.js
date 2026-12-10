@@ -4,7 +4,7 @@ const md = new Remarkable();
 import { Configuration, OpenAIApi } from "openai";
 import { title } from 'process';
 const configuration = new Configuration({
-  apiKey: "REMOVED",
+  apiKey: process.env.OPENAI_API_KEY,
 });
 const openai = new OpenAIApi(configuration);
 
@@ -32,7 +32,7 @@ const getOpenAi = async (prompt) => {
 
     try {
       const completion = await openai.createChatCompletion({
-        model: "gpt-3.5-turbo-1106",
+        model: "gpt-6-luna",
         messages: [{ role: "user", content: prompt }],
       });
       //console.log(completion.data.choices);

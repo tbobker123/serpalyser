@@ -83,7 +83,12 @@ const GenerateReport = () => {
         }),
       });
       const data = await res.json();
-      setApiResponse(data);
+      if (data.error) {
+        alert(data.error);
+        setLoading(false);
+        return;
+      }
+      setApiResponse(data.link);
       setDone(true);
     } catch (error) {
       console.error(error);
