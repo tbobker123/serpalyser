@@ -26,8 +26,7 @@ export default function Home({ files }) {
     <footer className="py-5 bg-dark pt-3 pb-3 mt-5">
       <div className="container px-4">
         <p className="m-0 text-center text-white">
-          Serpalyser © 2023 a &nbsp;
-          <a href="https://flipsnap.net" title="Digital Marketing Blog">Flipsnap</a> Tool
+          Serpalyser © 2023
         </p>
       </div>
     </footer>

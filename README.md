@@ -1,34 +1,39 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Serpalyser
 
-## Getting Started
+Enter a keyword and Serpalyser looks at the top 20 Google results for it, then builds a report to help you write a blog post on the same subject.
 
-First, run the development server:
+![Serpalyser report](public/images/screenshot.png)
+
+## What's in a report
+
+- Average and median word count of the pages that rank
+- The headings each page uses
+- Related questions and searches from Google
+- Keyword ideas from OpenAI
+- A button to generate a blog post for the keyword
+
+## Running it
+
+You need Node 18 or above and an API key from [SerpApi](https://serpapi.com) and [OpenAI](https://platform.openai.com).
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Add your keys to `.env.local`, then open http://localhost:3000
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+`KEYWORDS_API_URL` is optional. It pointed to a keyword extraction script I hosted myself, without it the report skips the NLP keywords.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## How it works
 
-## Learn More
+1. `src/pages/api/serpapi.js` gets the search results from SerpApi
+2. `src/lib/scrape.js` fetches each page, counts the words and pulls out the headings
+3. The report is saved as a JSON file in `reports/`
+4. `src/pages/report.js` loads the file and displays it
 
-To learn more about Next.js, take a look at the following resources:
+## Known issues
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- There's no login, so anyone who can reach the app can use your API keys
+- Running two reports at the same time can mix up their word counts

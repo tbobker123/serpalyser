@@ -89,9 +89,9 @@ function HomeSection ({ recent }){
       </div>
       <div className="col-md-6">
         <Image
-          src="https://serpalyser.com/images/serpalyser_screenshot.png"
+          src="/images/screenshot.png"
           className="img-fluid rounded shadow-lg"
-          alt="Description of the image"
+          alt="Serpalyser report"
           width={700}
           height={700}
         />

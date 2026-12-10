@@ -17,9 +17,6 @@ const hero = (props) => (
         <p className="h5">Find <strong>long tail keywords</strong> using SE Ranking,the <strong>best SEO keyword research tool</strong>!</p> 
         <iframe src="https://online.seranking.com/affiliatewidget.html?id=1729244&amp;lang=en&amp;full=1&amp;small=1" frameBorder="0" width="100%" height="80px"></iframe>
         <a className="h3" href="https://www.cloudways.com/en/?id=609069" target="_blank">Cloudways - best managed cloud hosting provider</a>
-        <div className="col-12 text-center">
-          <a target="_blank" className="fw-bold" href="https://tools.flipsnap.net">Don't miss our <strong>free seo tools</strong></a>
-        </div>
       </div>
     </div>
   </div>

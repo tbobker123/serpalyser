@@ -21,7 +21,7 @@ export default function Report(obj){
       </div>
     </main>
     <footer className="mt-4 text-center p-5">
-      &copy; Serpalyser.com 2023 a <a title="Serpalyser.com a Flipsnap.net tool" href="https://flipsnap.net">Flipsnap.net</a> tool
+      &copy; Serpalyser.com 2023
     </footer>
     </>
   )
